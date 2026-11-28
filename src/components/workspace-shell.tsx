@@ -7,7 +7,7 @@ import { useState } from "react";
 const groups = [
   { num: "01", label: "Population", icon: "◫", href: "/population", links: [{label: "Laboratoire France", href: "/population"}, {label: "Atlas métiers USA", href: "/metiers"}, {label: "Nomenclatures", href: "/population#dimensions-population"}] },
   { num: "02", label: "Personnalités", icon: "◉", href: "/personnalites", links: [{label: "MBTI & fonctions", href: "/personnalites"}, {label: "Notes de recherche", href: "/personnalites#notes"}] },
-  { num: "03", label: "Arguments", icon: "≡", href: "/explorer", links: [{label: "Explorer le corpus", href: "/explorer"}, {label: "Relire & contribuer", href: "/relecture"}] },
+  { num: "03", label: "Arguments", icon: "≡", href: "/explorer", links: [{label: "Explorer le corpus", href: "/explorer"}, {label: "Relire", href: "/relecture"}, {label: "Contribuer", href: "/contribuer"}] },
   { num: "04", label: "Croisements", icon: "⌘", href: "/croisements", links: [{label: "Vue d’ensemble", href: "/croisements"}, {label: "Atelier de discussion", href: "/composer"}] },
 ];
 
