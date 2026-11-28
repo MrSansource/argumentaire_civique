@@ -91,3 +91,9 @@ Le corpus public reprend cette séparation au niveau de chaque épisode. Il n'ac
 **Statut :** accepté provisoirement
 
 La file de révision dérive des compteurs par thème : arguments, affirmations, sources distinctes et références. Elle priorise les thèmes vides puis ceux qui ne reposent que sur une source, sans agréger ces nombres en une note de qualité. Une pluralité de sources ne garantit ni leur indépendance, ni leur représentativité, ni la solidité des raisonnements.
+
+## D-016 — Navigation transversale et notes de travail
+
+**Statut :** accepté provisoirement
+
+Une barre latérale partagée organise les outils existants en quatre chantiers : population, personnalités, arguments et croisements. Des notes issues du travail local sont copiées en instantané dans `content/research-notes.json`, sans synchronisation automatique avec les fichiers d'origine ou le tableur. Les transcriptions intégrales et les ouvrages restent hors du dépôt. Les liens web des sources sont conservés ; les fichiers locaux non publiés ne sont pas exposés comme des liens fonctionnels. L'atlas américain retrouvé est conservé comme application statique distincte, avec ses sources et son périmètre, et ne constitue pas une estimation pour la France. La page des croisements indique les outils réellement disponibles et les travaux encore à concevoir.

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>US Occupation Atlas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500;600;700&family=Literata:opsz,wght@7..72,600;7..72,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="masthead">
+        <div>
+          <p class="kicker">ACS 2022 + O*NET 30.2</p>
+          <h1>US Occupation Atlas</h1>
+        </div>
+        <nav class="tabs" aria-label="Vues">
+          <button class="tab active" data-tab="atlas" type="button">Compartiments</button>
+          <button class="tab" data-tab="analysis" type="button">Correlations & ACM</button>
+          <button class="tab" data-tab="bj" type="button">Grille BJ</button>
+        </nav>
+      </header>
+
+      <section class="view active" id="atlas-view">
+        <aside class="control-rail">
+          <label class="field">
+            <span>Couleur</span>
+            <select id="colorMetric">
+              <option value="medianEarnings">Revenu median</option>
+              <option value="femaleShare">% femmes</option>
+              <option value="bachelorsPlusShare">% bachelor+</option>
+              <option value="cognitive">Cognitif O*NET</option>
+              <option value="manualPhysical">Manuel/physique</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Recherche</span>
+            <input id="searchBox" type="search" placeholder="software, nurses, drivers..." />
+          </label>
+          <div class="stat-stack">
+            <div>
+              <span id="statWorkers">-</span>
+              <small>travailleurs</small>
+            </div>
+            <div>
+              <span id="statPay">-</span>
+              <small>revenu median</small>
+            </div>
+            <div>
+              <span id="statMatched">-</span>
+              <small>matches O*NET</small>
+            </div>
+          </div>
+          <div class="source-note" id="sourceNote"></div>
+        </aside>
+
+        <section class="atlas-panel">
+          <div class="chart-toolbar">
+            <button id="zoomOut" class="icon-button" title="Remonter" type="button">↑</button>
+            <div id="breadcrumb" class="breadcrumb"></div>
+          </div>
+          <svg id="treemap" role="img" aria-label="Carte hierarchique des occupations"></svg>
+        </section>
+
+        <aside class="detail-panel" id="detailPanel">
+          <p class="eyebrow">Selection</p>
+          <h2 id="detailTitle">Total</h2>
+          <div class="metric-grid" id="metricGrid"></div>
+          <p id="detailDescription" class="description"></p>
+          <div class="task-list" id="taskList"></div>
+        </aside>
+      </section>
+
+      <section class="view" id="analysis-view">
+        <section class="analysis-layout">
+          <div class="analysis-panel">
+            <div class="panel-heading">
+              <h2>Correlations</h2>
+              <span>Pearson, metiers detailles</span>
+            </div>
+            <svg id="corrHeatmap" role="img" aria-label="Matrice de correlation"></svg>
+          </div>
+
+          <div class="analysis-panel">
+            <div class="panel-heading">
+              <h2>ACM</h2>
+              <span id="mcaInertia"></span>
+            </div>
+            <label class="field compact">
+              <span>Couleur</span>
+              <select id="mcaColor">
+                <option value="medianEarnings">Revenu median</option>
+                <option value="femaleShare">% femmes</option>
+                <option value="bachelorsPlusShare">% bachelor+</option>
+              </select>
+            </label>
+            <svg id="mcaPlot" role="img" aria-label="Analyse des correspondances multiples"></svg>
+          </div>
+        </section>
+      </section>
+
+      <section class="view" id="bj-view">
+        <section class="bj-layout">
+          <div class="bj-workbench">
+            <div class="panel-heading">
+              <h2>Codage Graeber</h2>
+              <span>pourcentages editables, sauvegarde locale</span>
+            </div>
+            <div class="bj-filters">
+              <label class="field compact">
+                <span>Recherche</span>
+                <input id="bjSearch" type="search" placeholder="manager, nurse, sales..." />
+              </label>
+              <label class="field compact">
+                <span>Famille</span>
+                <select id="bjFamilyFilter">
+                  <option value="all">Toutes</option>
+                </select>
+              </label>
+              <label class="field compact">
+                <span>Initial</span>
+                <select id="bjSeedFilter">
+                  <option value="all">Tout</option>
+                  <option value="seeded">Deja code BJ</option>
+                  <option value="empty">A renseigner</option>
+                </select>
+              </label>
+              <button id="bjReset" class="tab small" type="button">Reset</button>
+            </div>
+            <div class="bj-table-wrap">
+              <table id="bjTable" class="bj-table">
+                <thead id="bjTableHead"></thead>
+                <tbody id="bjTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <aside class="bj-results">
+            <div class="panel-heading">
+              <h2>Resultats</h2>
+              <span id="bjTotalLabel"></span>
+            </div>
+            <div id="bjSummary" class="bj-summary"></div>
+            <svg id="bjTreemap" role="img" aria-label="Resultats BJ ponderes"></svg>
+          </aside>
+        </section>
+      </section>
+    </main>
+
+    <div class="tooltip" id="tooltip"></div>
+    <script src="d3.v7.min.js"></script>
+    <script src="data/app-data.js"></script>
+    <script src="data/graeber-data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

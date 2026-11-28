@@ -13,6 +13,8 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
     ".workbench/**",
+    // Separate recovered static atlas, including its vendored D3 build and generated data.
+    "public/atlas-metiers/**",
   ]),
 ]);
 
