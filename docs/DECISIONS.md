@@ -97,3 +97,11 @@ La file de révision dérive des compteurs par thème : arguments, affirmations,
 **Statut :** accepté provisoirement
 
 Une barre latérale partagée organise les outils existants en quatre chantiers : population, personnalités, arguments et croisements. Des notes issues du travail local sont copiées en instantané dans `content/research-notes.json`, sans synchronisation automatique avec les fichiers d'origine ou le tableur. Les transcriptions intégrales et les ouvrages restent hors du dépôt. Les liens web des sources sont conservés ; les fichiers locaux non publiés ne sont pas exposés comme des liens fonctionnels. L'atlas américain retrouvé est conservé comme application statique distincte, avec ses sources et son périmètre, et ne constitue pas une estimation pour la France. La page des croisements indique les outils réellement disponibles et les travaux encore à concevoir.
+
+## D-017 — Atelier de composition
+
+**Statut provisoire, 14 décembre 2026**
+
+La page `/atelier` associe une bibliothèque d’éléments à plusieurs cartes. Un élément conserve son type, ses sujets et sa provenance. La position et les liens orientés, avec leurs justifications, appartiennent à chaque carte. La copie d’une carte partage ses éléments avec l’original. Seul un lien « soutient » regroupe une raison et une conclusion dans la lecture. Une illustration peut donc rester une illustration et une question peut rester ouverte.
+
+Le pilote comprend 16 éléments éditoriaux autour de l’entraide, dont deux scènes fictives et des données de l’Ined. La bibliothèque est indépendante du corpus vidéo. Les modifications restent dans le stockage local du navigateur sous `ac-atelier-v1`. Une copie JSON réimportable conserve les cartes et leurs éléments. Le texte Markdown est destiné à la relecture. Aucun compte ou service supplémentaire n’est requis.

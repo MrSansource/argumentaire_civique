@@ -33,6 +33,7 @@ export default function ExplorerPage() {
           Chaque idée reste reliée à des passages horodatés. Les statuts indiquent ce qui est
           encore à vérifier, discuter ou valider collectivement.
         </p>
+        <Link className="workspace-primary" href="/atelier">Ouvrir l’atelier de composition <span aria-hidden="true">↗</span></Link>
         <dl>
           <div>
             <dt>{corpus.sources.length}</dt>
